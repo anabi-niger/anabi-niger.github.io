@@ -47,7 +47,16 @@ const ANABI = {
   photosAccueil: { bienvenue: "", eau: "", ramadan: "", coran: "" },
   photosActions: { mosquees: "", eau: "", orphelins: "", coran: "", ramadan: "", urgence: "" },
   videoPresentation: "",                        // exemple : "medias/presentation.mp4"
+  // cadrage : facultatif, partie de la photo à garder visible. Exemple : "center top"
   medias: [
+    { type: "photo", fichier: "medias/preche-public-3.jpg", titre: "Prêche dans les quartiers, 2022" },
+    { type: "photo", fichier: "medias/preche-predicateur.jpg", titre: "Oustaz Alarama Abdoul Aziz, 2022", cadrage: "center 15%" },
+    { type: "photo", fichier: "medias/preche-femmes-1.jpg", titre: "Prêche dans les quartiers, 2022" },
+    { type: "photo", fichier: "medias/preche-public-2.jpg", titre: "Prêche dans les quartiers, 2022" },
+    { type: "photo", fichier: "medias/preche-affiche-avril-2024.jpg", titre: "Affiche, avril 2024" },
+    { type: "photo", fichier: "medias/preche-public-1.jpg", titre: "Prêche dans les quartiers, 2022" },
+    { type: "photo", fichier: "medias/preche-partage-the.jpg", titre: "Un moment de partage autour du thé" },
+    { type: "photo", fichier: "medias/preche-femmes-2.jpg", titre: "Prêche dans les quartiers, 2022" },
     { type: "photo", fichier: "", titre: "Mosquées et lieux de prière" },
     { type: "video", fichier: "", titre: "Une journée sur le terrain" },
     { type: "photo", fichier: "", titre: "Points d'eau" },
@@ -489,7 +498,7 @@ $('chiffres').innerHTML = ANABI.chiffres.map(c => `<div><b>${e(c.nombre)}</b>${e
 const ICO = { photo: '<path d="M4 18h12l5-8h14l5 8h12v28H4ZM28 24a9 9 0 1 0 .1 0Z"/>', video: '<path d="M4 12h48v34H4ZM23 21v16l13-8Z"/>' };
 function galerie(f) {
   const l = ANABI.medias.filter(m => !f || m.type === f); $('mur-medias').classList.toggle('filtre-on', !!f);
-  $('mur-medias').innerHTML = l.map(m => `<figure class="media">${m.fichier ? (m.type === 'video' ? `<video src="${e(m.fichier)}#t=0.5" preload="metadata" muted playsinline></video>` : `<img src="${e(m.fichier)}" alt="${e(m.titre)}" loading="lazy">`) + `<button data-m="${ANABI.medias.indexOf(m)}" aria-label="Agrandir : ${e(m.titre)}"></button>` : ''}${!m.fichier || m.type === 'video' ? `<svg viewBox="0 0 56 56" aria-hidden="true">${ICO[m.type]}</svg>` : ''}<figcaption>${e(m.titre)}${m.fichier ? '' : `<small>${m.type === 'video' ? 'Vidéo' : 'Photo'} à venir</small>`}</figcaption></figure>`).join('');
+  $('mur-medias').innerHTML = l.map(m => `<figure class="media">${m.fichier ? (m.type === 'video' ? `<video src="${e(m.fichier)}#t=0.5" preload="metadata" muted playsinline></video>` : `<img src="${e(m.fichier)}" alt="${e(m.titre)}" loading="lazy"${m.cadrage ? ` style="object-position:${e(m.cadrage)}"` : ''}>`) + `<button data-m="${ANABI.medias.indexOf(m)}" aria-label="Agrandir : ${e(m.titre)}"></button>` : ''}${!m.fichier || m.type === 'video' ? `<svg viewBox="0 0 56 56" aria-hidden="true">${ICO[m.type]}</svg>` : ''}<figcaption>${e(m.titre)}${m.fichier ? '' : `<small>${m.type === 'video' ? 'Vidéo' : 'Photo'} à venir</small>`}</figcaption></figure>`).join('');
   document.querySelectorAll('.filtre button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
 }
 document.querySelector('.filtre').onclick = ev => ev.target.dataset.f !== undefined && galerie(ev.target.dataset.f);
