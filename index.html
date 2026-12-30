@@ -43,11 +43,31 @@ const ANABI = {
 
   // PHOTOS ET VIDÉOS : mettez vos fichiers dans un dossier « medias » à côté de index.html,
   // puis écrivez leur nom ici. Exemple : "medias/mosquee.jpg"
-  photosAccueil: { bienvenue: "", eau: "", ramadan: "", coran: "" },
-  photosActions: { mosquees: "", eau: "", orphelins: "", coran: "", ramadan: "", urgence: "" },
+  photosAccueil: { bienvenue: "", eau: "", ramadan: "medias/ramadan-2025-priere-1.jpg", coran: "" },
+  photosActions: { mosquees: "", eau: "", orphelins: "", coran: "", ramadan: "medias/ramadan-2025-repas.jpg", urgence: "" },
   videoPresentation: "",                        // exemple : "medias/presentation.mp4"
   // cadrage : facultatif, partie de la photo à garder visible. Exemple : "center top"
+  // large : true affiche l'image sur deux colonnes.
   medias: [
+    { type: "photo", fichier: "medias/ramadan-2025-rupture-4.jpg", titre: "Rupture du jeûne, Ramadan 2025" },
+    { type: "photo", fichier: "medias/ramadan-2025-conference-2.jpg", titre: "Conférence Spécial Ramadan, mars 2025" },
+    { type: "photo", fichier: "medias/ramadan-2025-repas.jpg", titre: "Repas offerts, Ramadan 2025" },
+    { type: "photo", fichier: "medias/ramadan-2025-preparation.jpg", titre: "Préparation des repas, Ramadan 2025" },
+    { type: "photo", fichier: "medias/ramadan-2025-public-1.jpg", titre: "Conférence Spécial Ramadan, mars 2025" },
+    { type: "photo", fichier: "medias/ramadan-2025-priere-1.jpg", titre: "Prière en commun, Ramadan 2025" },
+    { type: "photo", fichier: "medias/ramadan-2025-affiche.jpg", titre: "Affiche Spécial Ramadan, mars 2025" },
+    { type: "photo", fichier: "medias/ramadan-2025-salle.jpg", titre: "La salle de conférence, Ramadan 2025" },
+    { type: "photo", fichier: "medias/ramadan-2025-rupture-2.jpg", titre: "Rupture du jeûne, Ramadan 2025" },
+    { type: "photo", fichier: "medias/ramadan-2025-public-2.jpg", titre: "Conférence Spécial Ramadan, mars 2025" },
+    { type: "photo", fichier: "medias/ramadan-2025-conference-1.jpg", titre: "Conférence Spécial Ramadan, mars 2025" },
+    { type: "photo", fichier: "medias/ramadan-2025-rupture-3.jpg", titre: "Rupture du jeûne, Ramadan 2025" },
+    { type: "photo", fichier: "medias/ramadan-2025-priere-3.jpg", titre: "Prière en commun, Ramadan 2025", large: true },
+    { type: "photo", fichier: "medias/ramadan-2025-public-3.jpg", titre: "Conférence Spécial Ramadan, mars 2025" },
+    { type: "photo", fichier: "medias/ramadan-2025-rupture-1.jpg", titre: "Rupture du jeûne, Ramadan 2025" },
+    { type: "photo", fichier: "medias/ramadan-2025-public-5.jpg", titre: "Conférence Spécial Ramadan, mars 2025" },
+    { type: "photo", fichier: "medias/ramadan-2025-priere-2.jpg", titre: "Prière en commun, Ramadan 2025" },
+    { type: "photo", fichier: "medias/ramadan-2025-public-4.jpg", titre: "Conférence Spécial Ramadan, mars 2025" },
+    { type: "photo", fichier: "medias/ramadan-2025-visuel.jpg", titre: "Visuel Spécial Ramadan 2025", large: true },
     { type: "photo", fichier: "medias/preche-public-3.jpg", titre: "Prêche dans les quartiers, 2024" },
     { type: "photo", fichier: "medias/preche-predicateur.jpg", titre: "Oustaz Alarama Abdoul Aziz, 2024", cadrage: "center 15%" },
     { type: "photo", fichier: "medias/preche-femmes-1.jpg", titre: "Prêche dans les quartiers, 2024" },
@@ -60,7 +80,6 @@ const ANABI = {
     { type: "video", fichier: "", titre: "Une journée sur le terrain" },
     { type: "photo", fichier: "", titre: "Points d'eau" },
     { type: "photo", fichier: "", titre: "Écoles coraniques" },
-    { type: "photo", fichier: "", titre: "Distributions du Ramadan" },
     { type: "video", fichier: "", titre: "Paroles de l'association" }
   ],
 
@@ -278,7 +297,7 @@ a{color:inherit}img,video{max-width:100%}
 .filtre{display:flex;gap:8px}.filtre button{min-height:46px;padding:0 20px;border-radius:10px;border:1px solid #ffffff66;background:none;color:#fff;font:700 16px Mulish,sans-serif;cursor:pointer}.filtre button:hover{background:#ffffff1f}.filtre [aria-pressed=true]{background:#fff;color:var(--nuit)}
 #mur-medias{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px;grid-auto-flow:dense;gap:14px}
 .media{position:relative;margin:0;border-radius:14px 44px 14px 44px;overflow:hidden;background:var(--lapis) var(--khatam);display:flex;align-items:flex-end}
-.media:nth-child(1),.media:nth-child(6){grid-column:span 2}.media:nth-child(2n){background-color:#2e7b4f}.media:nth-child(3n){background-color:#1b5438}
+.media:nth-child(1),.media:nth-child(6),.media.large{grid-column:span 2}.media:nth-child(2n){background-color:#2e7b4f}.media:nth-child(3n){background-color:#1b5438}
 #mur-medias.filtre-on .media{grid-column:span 2}
 .media>svg{position:absolute;left:50%;top:42%;width:66px;translate:-50% -50%;fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round}
 .media figcaption{position:relative;width:100%;padding:40px 18px 15px;font:700 18px/1.25 var(--t);background:linear-gradient(#0e271900,#0e2719d9)}.media figcaption small{display:block;font:600 14px Mulish,sans-serif;color:#e4f1ea}
@@ -290,6 +309,7 @@ dialog{border:0;padding:0;background:none;max-width:94vw;color:#fff}dialog::back
   <div class="tete"><div><h2>Nos actions en images</h2><p style="margin-top:14px">Les premières photos et vidéos arrivent bientôt.</p></div>
   <div class="filtre" role="group" aria-label="Filtrer la galerie"><button data-f="" aria-pressed="true">Tout</button><button data-f="photo" aria-pressed="false">Photos</button><button data-f="video" aria-pressed="false">Vidéos</button></div></div>
   <div id="mur-medias"></div>
+  <button class="btn creux" id="voir-tout" style="display:flex;margin:32px auto 0">Voir toute la galerie</button>
 </div></section>
 <dialog id="visionneuse" aria-label="Média agrandi"><div id="vue"></div><form method="dialog"><span id="legende"></span><button class="btn">Fermer</button></form></dialog>
 
@@ -495,11 +515,13 @@ $('chiffres').innerHTML = ANABI.chiffres.map(c => `<div><b>${e(c.nombre)}</b>${e
 
 /* Galerie */
 const ICO = { photo: '<path d="M4 18h12l5-8h14l5 8h12v28H4ZM28 24a9 9 0 1 0 .1 0Z"/>', video: '<path d="M4 12h48v34H4ZM23 21v16l13-8Z"/>' };
+let toutVoir = false, filtre = '';
 function galerie(f) {
-  const l = ANABI.medias.filter(m => !f || m.type === f); $('mur-medias').classList.toggle('filtre-on', !!f);
-  $('mur-medias').innerHTML = l.map(m => `<figure class="media">${m.fichier ? (m.type === 'video' ? `<video src="${e(m.fichier)}#t=0.5" preload="metadata" muted playsinline></video>` : `<img src="${e(m.fichier)}" alt="${e(m.titre)}" loading="lazy"${m.cadrage ? ` style="object-position:${e(m.cadrage)}"` : ''}>`) + `<button data-m="${ANABI.medias.indexOf(m)}" aria-label="Agrandir : ${e(m.titre)}"></button>` : ''}${!m.fichier || m.type === 'video' ? `<svg viewBox="0 0 56 56" aria-hidden="true">${ICO[m.type]}</svg>` : ''}<figcaption>${e(m.titre)}${m.fichier ? '' : `<small>${m.type === 'video' ? 'Vidéo' : 'Photo'} à venir</small>`}</figcaption></figure>`).join('');
+  filtre = f; const tous = ANABI.medias.filter(m => !f || m.type === f), l = toutVoir ? tous : tous.slice(0, 10); $('voir-tout').style.display = l.length < tous.length ? 'flex' : 'none'; $('mur-medias').classList.toggle('filtre-on', !!f);
+  $('mur-medias').innerHTML = l.map(m => `<figure class="media${m.large ? ' large' : ''}">${m.fichier ? (m.type === 'video' ? `<video src="${e(m.fichier)}#t=0.5" preload="metadata" muted playsinline></video>` : `<img src="${e(m.fichier)}" alt="${e(m.titre)}" loading="lazy"${m.cadrage ? ` style="object-position:${e(m.cadrage)}"` : ''}>`) + `<button data-m="${ANABI.medias.indexOf(m)}" aria-label="Agrandir : ${e(m.titre)}"></button>` : ''}${!m.fichier || m.type === 'video' ? `<svg viewBox="0 0 56 56" aria-hidden="true">${ICO[m.type]}</svg>` : ''}<figcaption>${e(m.titre)}${m.fichier ? '' : `<small>${m.type === 'video' ? 'Vidéo' : 'Photo'} à venir</small>`}</figcaption></figure>`).join('');
   document.querySelectorAll('.filtre button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
 }
+$('voir-tout').onclick = () => { toutVoir = true; galerie(filtre); $('mur-medias').querySelectorAll('button')[10]?.focus(); };
 document.querySelector('.filtre').onclick = ev => ev.target.dataset.f !== undefined && galerie(ev.target.dataset.f);
 $('mur-medias').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const m = ANABI.medias[b.dataset.m]; $('vue').innerHTML = m.type === 'video' ? `<video src="${e(m.fichier)}" controls autoplay playsinline></video>` : `<img src="${e(m.fichier)}" alt="${e(m.titre)}">`; $('legende').textContent = m.titre; $('visionneuse').showModal(); };
 $('visionneuse').onclose = () => $('vue').innerHTML = '';
