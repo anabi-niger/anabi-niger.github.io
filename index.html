@@ -31,7 +31,11 @@ const ANABI = {
       { service: "Amanata",     numero: "+227 96 89 98 20", logo: "" },
       { service: "MyNita",      numero: "+227 96 89 98 20", logo: "" }
     ],
-    banque: { nom: "", titulaire: "", rib: "" }
+    banque: {
+      nom: "Bank of Africa Niger", titulaire: "IMOROU ASSIMI HIDIROU", role: "Trésorier d'ANABI",
+      rib:  "NE038 01001 001184690002 25",          // banque, guichet, compte, clé
+      iban: "NE58 NE03 8010 0100 1184 6900 0225", swift: "AFRINENIXXX"   // pour les dons depuis l'étranger
+    }
   },
 
   // COORDONNÉES
@@ -632,7 +636,7 @@ galerie('');
 const P = ANABI.paiement, copie = (v, nom) => `<button class="copier" data-copie="${e(v)}">${nom}</button>`;
 $('mobile').innerHTML = P.mobile.map(m => `<div class="service"><strong>${m.logo ? `<img src="${e(m.logo)}" alt="">` : `<i aria-hidden="true">${e(m.service[0])}</i>`}${e(m.service)}</strong>${m.numero ? `<span class="num">${e(m.numero)}</span>${P.tresorier ? `<small>Trésorier : ${e(P.tresorier)}</small>` : ''}${copie(m.numero, 'Copier le numéro')}` : '<span class="num vide">Numéro à venir</span>'}</div>`).join('');
 const B = P.banque, val = (v, a) => v ? `<dd>${e(v)}</dd>` : `<dd class="vide">${a}</dd>`;
-$('banque').innerHTML = `<h4>${e(B.nom || 'Banque à préciser')}</h4><dl><div><dt>Titulaire du compte</dt>${val(B.titulaire, 'À venir')}</div><div><dt>RIB / IBAN</dt>${val(B.rib, 'À venir')}${B.rib ? copie(B.rib, 'Copier le RIB') : ''}</div></dl>`;
+$('banque').innerHTML = `<h4>${e(B.nom || 'Banque à préciser')}</h4><dl><div><dt>Titulaire du compte</dt>${val(B.titulaire, 'À venir')}${B.titulaire && B.role ? `<small class="note">${e(B.role)}</small>` : ''}</div><div><dt>RIB</dt>${val(B.rib, 'À venir')}${B.rib ? copie(B.rib, 'Copier le RIB') : ''}</div>${B.iban ? `<div><dt>IBAN (depuis l'étranger)</dt>${val(B.iban)}${copie(B.iban.replace(/ /g, ''), "Copier l'IBAN")}</div>` : ''}${B.swift ? `<div><dt>Code SWIFT</dt>${val(B.swift)}${copie(B.swift, 'Copier le code')}</div>` : ''}</dl>`;
 $('don').addEventListener('click', async ev => { const b = ev.target.closest('.copier'); if (!b) return; try { await navigator.clipboard.writeText(b.dataset.copie); $('copie').textContent = `Copié : ${b.dataset.copie}`; } catch { $('copie').textContent = `Copie impossible. À noter : ${b.dataset.copie}`; } });
 const nb = i => +$(i).value.replace(/\D/g, '') || 0, fcfa = n => Math.round(n).toLocaleString('fr-FR') + ' FCFA';
 $('calcul').oninput = ev => {
