@@ -52,9 +52,10 @@ const ANABI = {
   photosAccueil: {
     bienvenue: "medias/ramadan-2025-priere-1.jpg", conferences: "medias/ramadan-2025-conference-2.jpg",
     ramadan: "medias/ramadan-2025-rupture-4.jpg", benevoles: "medias/ramadan-2025-preparation.jpg",
-    eau: "", coran: ""
+    eau: "", coran: "medias/illustration-ecole.jpg"
   },
-  photosActions: { mosquees: "", eau: "", orphelins: "", coran: "", ramadan: "medias/ramadan-2025-repas.jpg", urgence: "" },
+  // Un fichier dont le nom commence par « illustration- » porte la mention « Image d'illustration » (image créée, pas une photo d'ANABI).
+  photosActions: { mosquees: "medias/illustration-mosquee.jpg", eau: "", orphelins: "", coran: "medias/illustration-ecole.jpg", ramadan: "medias/ramadan-2025-repas.jpg", urgence: "" },
   photosPresentation: ["medias/ramadan-2025-conference-2.jpg", "medias/ramadan-2025-preparation.jpg"], // affichées tant qu'il n'y a pas de vidéo
   videoPresentation: "",                        // exemple : "medias/presentation.mp4"
   // cadrage : facultatif, partie de la photo à garder visible. Exemple : "center top"
@@ -70,7 +71,7 @@ const ANABI = {
     { type: "photo", fichier: "medias/reunion-1.jpg", titre: "Réunion des membres d'ANABI" },
     { type: "photo", fichier: "medias/reunion-3.jpg", titre: "Réunion des membres d'ANABI" },
     { type: "photo", fichier: "medias/reunion-2.jpg", titre: "Réunion des membres d'ANABI" },
-    { type: "photo", fichier: "medias/ramadan-2025-rupture-4.jpg", titre: "Rupture du jeûne, Ramadan 2025", large: true },
+    { type: "photo", fichier: "medias/ramadan-2025-rupture-4.jpg", titre: "Rupture du jeûne, Ramadan 2025" },
     { type: "photo", fichier: "medias/ramadan-2025-conference-2.jpg", titre: "Conférence Spécial Ramadan, mars 2025" },
     { type: "photo", fichier: "medias/ramadan-2025-repas.jpg", titre: "Repas offerts, Ramadan 2025" },
     { type: "photo", fichier: "medias/ramadan-2025-preparation.jpg", titre: "Préparation des repas, Ramadan 2025" },
@@ -97,10 +98,7 @@ const ANABI = {
     { type: "photo", fichier: "medias/preche-public-1.jpg", titre: "Prêche dans les quartiers, 2024" },
     { type: "photo", fichier: "medias/preche-partage-the.jpg", titre: "Un moment de partage autour du thé" },
     { type: "photo", fichier: "medias/preche-femmes-2.jpg", titre: "Prêche dans les quartiers, 2024" },
-    { type: "photo", fichier: "", titre: "Mosquées et lieux de prière" },
     { type: "video", fichier: "", titre: "Une journée sur le terrain" },
-    { type: "photo", fichier: "", titre: "Points d'eau" },
-    { type: "photo", fichier: "", titre: "Écoles coraniques" },
     { type: "video", fichier: "", titre: "Paroles de l'association" }
   ],
 
@@ -232,7 +230,7 @@ a{color:inherit}img,video{max-width:100%}
     <g class="pose p-ramadan"><g transform="translate(70 -40) scale(1.7)"><g class="lanterne"><path d="M262-60v210" stroke="#fff" stroke-width="2.5"/><path d="M244 166l18-20 18 20Z" fill="#47ad73"/><path d="M238 168h48l-6 66h-36Z" fill="#ffe7ad"/><path d="M262 168v66M241 200h42M238 168h48l-6 66h-36Z" fill="none" stroke="#47ad73" stroke-width="4"/></g></g><g transform="translate(350 -30) scale(1.3)"><g class="lanterne b"><path d="M262-60v210" stroke="#fff" stroke-width="2.5"/><path d="M244 166l18-20 18 20Z" fill="#47ad73"/><path d="M238 168h48l-6 66h-36Z" fill="#ffe7ad"/><path d="M262 168v66M241 200h42M238 168h48l-6 66h-36Z" fill="none" stroke="#47ad73" stroke-width="4"/></g></g><g transform="translate(420 170) scale(2)"><g fill="#8a4b2a"><ellipse cx="112" cy="304" rx="20" ry="11"/><ellipse cx="148" cy="298" rx="20" ry="11"/><ellipse cx="184" cy="304" rx="20" ry="11"/></g><g fill="#a65f36"><ellipse cx="130" cy="286" rx="20" ry="11"/><ellipse cx="166" cy="284" rx="20" ry="11"/></g><path d="M78 306h142q-4 44-46 46h-50q-42-2-46-46Z" fill="#fff"/><path d="M176 306h44q-4 44-46 46h-20q22-14 22-46Z" fill="#d7e9df"/></g></g>
     <g class="pose p-coran" transform="translate(462 290) scale(1.5)"><path d="M236 366l14-168q24-26 48 0l10 168Z" fill="#fff"/><path d="M280 184q12 4 18 14l10 168h-22Z" fill="#d7e9df"/><path d="M258 222h28M256 242h32M255 262h30M254 282h34M253 302h28M252 322h32" stroke="#153a22" stroke-width="5" stroke-linecap="round"/><path d="M78 366 190 268M190 366 78 268" stroke="#153a22" stroke-width="13" stroke-linecap="round"/><path d="M134 274Q100 238 52 246v-62q50-8 82 26 32-34 82-26v62q-48-8-82 28Z" fill="#fff"/><path d="M134 274v-64q32-34 82-26v62q-48-8-82 28Z" fill="#e8f3ed"/><path d="M66 202q30 0 54 22M66 218q30 0 54 22M202 202q-30 0-54 22M202 218q-30 0-54 22" fill="none" stroke="#389862" stroke-width="4" stroke-linecap="round"/></g>
   </svg>
-  <div id="photo-accueil" aria-hidden="true"></div>
+  <div id="photo-accueil"></div>
   <div class="in"><div class="carte">
     <h1 id="une-titre">Ensemble, accompagnons les bonnes œuvres au Niger</h1>
     <p id="une-texte">ANABI est l'Association Nigérienne pour l'Accompagnement des Bonnes Œuvres Islamiques. Elle réunit celles et ceux qui veulent agir pour leur prochain.</p>
@@ -495,6 +493,10 @@ footer small{grid-column:1/-1;font-size:14.5px;color:#e4f1ea;border-top:1px soli
 .cause .pastille{display:grid;flex:none;padding:0;margin:-60px 0 16px;position:relative;border:5px solid var(--ciel);width:78px;height:78px;box-sizing:border-box}.cause:hover .pastille{transform:rotate(-6deg) scale(1.08);border-radius:8px 24px 8px 24px}
 .fleches button{transition:transform .3s var(--souple)}.fleches button:hover{transform:scale(1.08)}
 
+/* Mention des images créées */
+.mention{position:absolute;right:12px;top:12px;padding:4px 10px;border-radius:8px 3px 8px 3px;background:#0c2616d9;color:#fff;font:600 13px/1.4 Mulish,sans-serif}.cause .image{position:relative}.cause .image>.mention{width:auto;height:auto;left:12px;right:auto;transform:none!important}
+#photo-accueil .mention{right:16px;top:16px;opacity:0;transition:opacity .6s}.illustre #photo-accueil .mention{opacity:1}
+
 /* Présentation */
 .film.photos{border:0;background:none;overflow:visible;display:block;aspect-ratio:1/1;padding:0}
 .photos img{position:absolute;object-fit:cover;box-shadow:0 24px 46px #0c261638}.photos .grande{inset:0 24% 8% 0;width:76%;height:92%;border-radius:240px 240px 14px 14px}.photos .petite{right:0;bottom:0;width:46%;height:50%;border-radius:140px 140px 14px 14px;border:8px solid #f6faf8;animation:flotte2 7s ease-in-out infinite}@keyframes flotte2{50%{transform:translateY(-14px)}}
@@ -568,6 +570,7 @@ try { const v = localStorage.getItem('anabi-ville'); if (VILLES[v]) $('ville').v
 const etoile = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 3h4.4v4.4l3 3.1-3 3.1v4.4h-4.4l-3.1 3-3.1-3H4.5v-4.4l-3-3.1 3-3.1V4.5h4.4Z"/></svg>';
 let apercu = null, une = 0;
 /* Diaporama d'accueil. moment : [prière de référence, minutes après] ; sans moment, le ciel suit l'heure réelle */
+const illustre = f => /(^|\/)illustration-/.test(f || ''), MENTION = '<small class="mention">Image d\'illustration</small>';
 const TOUTES = [
   { id: 'bienvenue', titre: $('une-titre').textContent, texte: $('une-texte').textContent, bouton: "Découvrir l'association", lien: '#association' },
   { id: 'conferences', titre: 'Des conférences et des prêches ouverts à tous', texte: "Pendant le Ramadan et dans les quartiers, nos prédicateurs partagent le savoir : le jeûne, la prière, la purification, les invocations.", bouton: 'Voir les images', lien: '#galerie' },
@@ -578,8 +581,8 @@ const TOUTES = [
 ];
 const enPhotos = TOUTES.some(u => ANABI.photosAccueil[u.id]), UNES = enPhotos ? TOUTES.filter(u => ANABI.photosAccueil[u.id]) : TOUTES;
 $('accueil').classList.toggle('en-photos', enPhotos);
-const CADRAGES = { bienvenue: '60% 30%', conferences: '50% 22%', ramadan: '50% 35%', benevoles: '50% 25%' };
-if (enPhotos) $('photo-accueil').innerHTML = UNES.map((u, i) => `<img ${i ? 'data-' : ''}src="${e(ANABI.photosAccueil[u.id])}" alt="" style="object-position:${CADRAGES[u.id] || 'center'}${u.id === 'ramadan' ? ';filter:brightness(1.3)' : ''}">`).join('');
+const CADRAGES = { bienvenue: '60% 30%', conferences: '50% 22%', ramadan: '50% 35%', benevoles: '50% 25%', coran: '50% 75%' };
+if (enPhotos) $('photo-accueil').innerHTML = UNES.map((u, i) => `<img ${i ? 'data-' : ''}src="${e(ANABI.photosAccueil[u.id])}" alt="" style="object-position:${CADRAGES[u.id] || 'center'}${u.id === 'ramadan' ? ';filter:brightness(1.3)' : ''}">`).join('') + MENTION;
 /* Les autres photos se chargent une fois la page affichée */
 addEventListener('load', () => document.querySelectorAll('#photo-accueil [data-src]').forEach(x => x.src = x.dataset.src));
 function ciel(t, h) {
@@ -602,7 +605,7 @@ $('ville').onchange = () => { try { localStorage.setItem('anabi-ville', $('ville
 function montrer(i, garder) {
   if (!garder) apercu = null; une = (i + UNES.length) % UNES.length; const u = UNES[une];
   $('accueil').dataset.vue = u.id; $('une-titre').textContent = u.titre; $('une-texte').textContent = u.texte; $('une-lien').textContent = u.bouton; $('une-lien').href = u.lien;
-  [...$('photo-accueil').children].forEach((x, n) => { x.classList.toggle('actif', n === une); if (n === une && !x.src) x.src = x.dataset.src; });
+  $('accueil').classList.toggle('illustre', illustre(ANABI.photosAccueil[u.id])); [...$('photo-accueil').querySelectorAll('img')].forEach((x, n) => { x.classList.toggle('actif', n === une); if (n === une && !x.src) x.src = x.dataset.src; });
   document.querySelectorAll('#reperes [data-u]').forEach((b, n) => b.setAttribute('aria-current', n === une)); prieres();
   const c = document.querySelector('.carte'); c.classList.remove('change'); void c.offsetWidth; c.classList.add('change');
 }
@@ -635,7 +638,7 @@ const ACTIONS = [
   { id: 'urgence', t: "Aide d'urgence", p: "Répondre vite lorsque des inondations, la sécheresse ou un déplacement frappent des familles.",
     s: cadre('#2e7b4f', '#82d1a4', '<path class="nuage" d="M50 140q14-26 42-14 22-22 44 6 26 0 22 24H46q-8-10 4-16ZM216 176q12-20 34-10 20-16 36 8 20 2 16 20h-84q-10-10-2-18Z" fill="#fff"/>' + sol('#4abc7c', '#2f7f51') + '<path d="M66 372q-10-62 4-104h72q14 42 4 104Z" fill="#fff"/><path d="M116 372q12-60 0-104h26q14 42 4 104Z" fill="#d7e9df"/><path d="M74 268l-6-14h76l-6 14Z" fill="#235f3d"/><path d="M106 304l18 18-18 18-18-18Z" fill="#47ad73"/><path d="M118 274q-8-56 4-90h66q12 36 4 90Z" fill="#e8f3ed"/><path d="M166 274q8-54 0-90h22q12 36 4 90Z" fill="#81d0a3"/><path d="M126 184l-5-13h68l-5 13Z" fill="#235f3d"/><path d="M168 294h92v78h-92Z" fill="#348055"/><path d="M222 294h38v78h-38Z" fill="#296543"/><path d="M206 294h16v78h-16Z" fill="#fff"/><path d="M270 372v-56l8-14h14l8 14v56Z" fill="#ffe7ad"/><path d="M270 332h30v22h-30Z" fill="#235f3d"/>') }
 ];
-$('causes').innerHTML = ACTIONS.map(a => { const f = ANABI.photosActions[a.id]; return `<article class="cause"><div class="image">${f ? `<img src="${e(f)}" alt="" loading="lazy">` : a.s}</div><div><span class="pastille" data-ico="${a.id}"></span><h3>${e(a.t)}</h3><p>${e(a.p)}</p><a class="btn vert" href="#don">Soutenir</a></div></article>`; }).join('');
+$('causes').innerHTML = ACTIONS.map(a => { const f = ANABI.photosActions[a.id]; return `<article class="cause"><div class="image">${f ? `<img src="${e(f)}" alt="" loading="lazy">` : a.s}${illustre(f) ? MENTION : ''}</div><div><span class="pastille" data-ico="${a.id}"></span><h3>${e(a.t)}</h3><p>${e(a.p)}</p><a class="btn vert" href="#don">Soutenir</a></div></article>`; }).join('');
 const glisser = d => { const c = $('causes'); c.scrollBy({ left: d * (c.firstChild.offsetWidth + 22), behavior: reduit ? 'auto' : 'smooth' }); };
 $('avant').onclick = () => glisser(-1); $('apres').onclick = () => glisser(1);
 $('causes').onkeydown = ev => { const d = { ArrowLeft: -1, ArrowRight: 1 }[ev.key]; if (d && ev.target === $('causes')) { ev.preventDefault(); glisser(d); } };
