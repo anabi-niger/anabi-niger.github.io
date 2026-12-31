@@ -104,12 +104,13 @@ const ANABI = {
   ],
 
   // QUI SOMMES-NOUS : mettez publiee à true quand les noms, les photos et le mot du président sont validés.
+  // Une personne apparaît dès qu'elle a une photo ; sans nom, seule sa fonction est affichée.
   // photo : exemple "medias/equipe-president.jpg" ; cadrage (facultatif) : partie de la photo à garder, exemple "center 20%"
   equipe: {
-    publiee: false,
+    publiee: true,
     president: {
       nom: "Hidirou Himorou ASSIMI", photo: "medias/equipe-president.jpg", cadrage: "50% 0%",
-      // Proposition de texte, à relire et à valider par le président. Un paragraphe par ligne.
+      // Texte validé par le président. Un paragraphe par ligne.
       mot: [
         "As-salâmu ʿalaykum wa rahmatullâhi wa barakâtuh.",
         "Bienvenue sur le site de l'Association Nigérienne pour l'Accompagnement des Bonnes Œuvres Islamiques. Notre rôle est de relier ceux qui ont un besoin et ceux qui veulent aider.",
@@ -333,8 +334,8 @@ a{color:inherit}img,video{max-width:100%}
 </style>
 <section class="band" id="equipe" hidden><div class="in">
   <div class="president"><div class="cadre" id="photo-president"></div><div class="mot-president"><h2>Le mot du président</h2><div id="mot-president"></div></div></div>
-  <h3 class="titre">Le bureau d'ANABI</h3><p>Celles et ceux qui portent l'association au quotidien.</p><ul class="membres" id="bureau"></ul>
-  <h3 class="titre">Nos oulémas et imams</h3><p>Ils animent les prêches et les conférences de l'association.</p><ul class="membres trois" id="oulemas"></ul>
+  <div id="groupe-bureau"><h3 class="titre">Le bureau d'ANABI</h3><p>Celles et ceux qui portent l'association au quotidien.</p><ul class="membres" id="bureau"></ul></div>
+  <div id="groupe-oulemas"><h3 class="titre">Nos oulémas et imams</h3><p>Ils animent les prêches et les conférences de l'association.</p><ul class="membres trois" id="oulemas"></ul></div>
 </div></section>
 <section class="band" id="verset"><div class="in">
   <p lang="ar">وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ</p>
@@ -694,11 +695,11 @@ else if (ANABI.photosPresentation.length > 1) { $('film').classList.add('photos'
 /* Qui sommes-nous */
 const Q = ANABI.equipe, attendu = '<b class="vide">Nom à venir</b>';
 const portrait = m => `<div class="portrait">${m.photo ? `<img src="${e(m.photo)}" alt="${e(m.nom || m.role || '')}" loading="lazy"${m.cadrage ? ` style="object-position:${e(m.cadrage)}"` : ''}>` : '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="10"/><path d="M4 48q0-19 20-19t20 19Z"/></svg>'}</div>`;
-const membre = m => `<li>${portrait(m)}${m.nom ? `<b>${e(m.nom)}</b>` : attendu}${m.role ? `<span>${e(m.role)}</span>` : ''}</li>`;
+const membre = m => `<li>${portrait(m)}<b>${e(m.nom || m.role)}</b>${m.nom && m.role ? `<span>${e(m.role)}</span>` : ''}</li>`;
 $('equipe').hidden = !Q.publiee;
 $('photo-president').innerHTML = portrait({ role: "Président d'ANABI", ...Q.president });
 $('mot-president').innerHTML = Q.president.mot.map(t => `<p>${e(t)}</p>`).join('') + `<div class="signature">${Q.president.nom ? `<b>${e(Q.president.nom)}</b>` : attendu}<span>Président d'ANABI</span></div>`;
-$('bureau').innerHTML = Q.bureau.map(membre).join(''); $('oulemas').innerHTML = Q.oulemas.map(membre).join('');
+[['bureau', Q.bureau], ['oulemas', Q.oulemas]].forEach(([id, l]) => { const v = l.filter(m => m.photo); $(id).innerHTML = v.map(membre).join(''); $(id).classList.toggle('trois', v.length < 5); $('groupe-' + id).hidden = !v.length; });
 $('chiffres').innerHTML = ANABI.chiffres.map(c => `<div><b>${e(c.nombre)}</b>${e(c.texte)}</div>`).join('');
 
 /* Galerie */
